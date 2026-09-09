@@ -1,0 +1,24 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.grid-style{
+    display: grid;
+    grid-template-columns:40px 40px 40px 40px;
+    grid-template-rows: 40px 40px 40px 40px;
+}
+
+.box-item{
+    box-sizing: border-box;
+    border: 1px solid black;
+}
