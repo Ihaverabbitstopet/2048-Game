@@ -1,4 +1,9 @@
 
+
+
+const boxCount = createBoxList();
+let loopTrue = true;
+
 //Function that finds the amount of boxes in grid
 function createBoxList() {
     const grid = document.querySelector('grid');
@@ -6,8 +11,6 @@ function createBoxList() {
     console.log(boxCount);
     return boxCount;
 };
-
-const boxCount = createBoxList();
 
 //function that creates a list based off # of children
 function addListValue(value) {
@@ -24,40 +27,85 @@ function addListValue(value) {
 };
 
 const boxList = addListValue(boxCount);
-console.log(boxList);
 
-function addValueTwo(boxList, boxCount) {
+
+function createValueGridList(boxList, boxCount) {
     const grid = document.querySelector('grid');
     const gridList = boxList;
-    const valueGridList = [];
+    let valueGridList = [];
     console.log(gridList);
     for (let i = 0; i < boxCount; i++) {
         valueGridList.push(0);
     }
-    console.log(valueGridList);
-
-    randomValue1 = Math.floor(Math.random() * (boxCount+1));
-    console.log(randomValue1);
-    randomValue2 = Math.floor(Math.random() * (boxCount+1));
-    console.log(randomValue2);
-
-    valueGridList[randomValue1 - 1] = 2; 
-    valueGridList[randomValue2 - 1] = 2;
-    console.log(valueGridList);
-
-    grid.children[randomValue1 - 1].textContent = 2;
-    grid.children[randomValue2 - 1].textContent = 2;
-
+    
     return valueGridList;
 };
 
-const valueGridList = addValueTwo(boxList, boxCount);
+let zeroValueGridList = createValueGridList(boxList, boxCount); 
 
+// Looks for empty box and adds a value of 2 to it.
+function addValueTwo(valueGridList, arrowKey) {
+    const grid = document.querySelector('grid');
+    valueGridList = valueGridList;
 
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'ArrowUp' || event.key === "w") {
-        console.log('Up arrow pressed');
+    while (loopTrue == true) {
+        randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
+        console.log("randomValue1 = " + randomValue1);
+        valueGridList[randomValue1 - 1] = 2;
+        // if (valueGridList[randomValue1 - 1] === 0) {
+        //     console.log("valueGridList[randomValue1 - 1] = " + valueGridList[randomValue1 - 1]);
+        //     loopTrue = false;
+        //     break;
+        for (let i = 0; i < valueGridList.length; i++) {
+            if (valueGridList[i] === 0) {
+                loopTrue = true;
+                break;
+            } else {
+                loopTrue = false;
+            }
+        }
+        break;
+
         
-        const valueGridList = addValueTwo(boxList, boxCount);
+    };
+         
+
+    
+
+    console.log(valueGridList);
+    grid.children[randomValue1 - 1].textContent = "2";
+
+    return valueGridList;
+
+    if (arrowKey === 'ArrowUp' || arrowKey === "w") {
+        
+        
     }
+};
+
+let valueGridList = addValueTwo(zeroValueGridList, 'ArrowUp');
+
+
+function handleKeyPress(event, valueGridList) {
+    if (event.key === 'ArrowUp' || event.key === 'w') {
+        console.log('Up arrow or W key pressed');
+        valueGridList = addValueTwo(valueGridList, 'ArrowUp');
+       
+    } else if (event.key === 'ArrowDown' || event.key === 's') {
+        console.log('Down arrow or S key pressed');
+        valueGridList = addValueTwo(valueGridList, 'ArrowDown');
+      
+    } else if (event.key === 'ArrowLeft' || event.key === 'a') {
+        console.log('Left arrow or A key pressed');
+        valueGridList = addValueTwo(valueGridList, 'ArrowLeft');
+       
+    } else if (event.key === 'ArrowRight' || event.key === 'd') {
+        console.log('Right arrow or D key pressed');
+        valueGridList = addValueTwo(valueGridList, 'ArrowRight');
+       
+    }
+}
+
+document.addEventListener('keydown', (event) => {
+    handleKeyPress(event, valueGridList);
 });
