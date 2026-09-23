@@ -1,8 +1,13 @@
 
 
-
+// Global Variables
 const boxCount = createBoxList();
+const boxList = addListValue(boxCount);
 let loopTrue = true;
+let zeroValueGridList = createValueGridList(boxList, boxCount); 
+let valueGridList = addValueTwo(zeroValueGridList, 'ArrowUp');
+
+
 
 //Function that finds the amount of boxes in grid
 function createBoxList() {
@@ -11,6 +16,7 @@ function createBoxList() {
     console.log(boxCount);
     return boxCount;
 };
+
 
 //function that creates a list based off # of children
 function addListValue(value) {
@@ -26,14 +32,12 @@ function addListValue(value) {
     console.log(box)
 };
 
-const boxList = addListValue(boxCount);
-
 
 function createValueGridList(boxList, boxCount) {
     const grid = document.querySelector('grid');
     const gridList = boxList;
     let valueGridList = [];
-    console.log(gridList);
+    // console.log(gridList);
     for (let i = 0; i < boxCount; i++) {
         valueGridList.push(0);
     }
@@ -41,21 +45,22 @@ function createValueGridList(boxList, boxCount) {
     return valueGridList;
 };
 
-let zeroValueGridList = createValueGridList(boxList, boxCount); 
 
 // Looks for empty box and adds a value of 2 to it.
 function addValueTwo(valueGridList, arrowKey) {
     const grid = document.querySelector('grid');
-    valueGridList = valueGridList;
+    // valueGridList = valueGridList;
 
     while (loopTrue == true) {
         randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
-        console.log("randomValue1 = " + randomValue1);
+
+        while (valueGridList[randomValue1 - 1] !== 0) {
+            randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
+        };
+
+        // console.log("randomValue1 = " + randomValue1);
         valueGridList[randomValue1 - 1] = 2;
-        // if (valueGridList[randomValue1 - 1] === 0) {
-        //     console.log("valueGridList[randomValue1 - 1] = " + valueGridList[randomValue1 - 1]);
-        //     loopTrue = false;
-        //     break;
+
         for (let i = 0; i < valueGridList.length; i++) {
             if (valueGridList[i] === 0) {
                 loopTrue = true;
@@ -65,31 +70,61 @@ function addValueTwo(valueGridList, arrowKey) {
             }
         }
         break;
-
+        
         
     };
          
-
-    
-
     console.log(valueGridList);
     grid.children[randomValue1 - 1].textContent = "2";
 
     return valueGridList;
 
-    if (arrowKey === 'ArrowUp' || arrowKey === "w") {
-        
-        
-    }
+    // if (arrowKey === 'ArrowUp' || arrowKey === "w") {  
+    //     shiftValuesUp();
+    // }
+
 };
 
-let valueGridList = addValueTwo(zeroValueGridList, 'ArrowUp');
+function shiftValuesUp(){
+    let {emptyNodes, filledNodes} = getNodes(valueGridList);
+    console.log("emptyNodes: " + emptyNodes);
+    console.log("filledNodes: " + filledNodes);
+    console.log("filledNodes Length: " + filledNodes.length);
+    console.log("gridList before: " + valueGridList);
+
+    for (let i = 0; i < filledNodes.length; i++) {
+        if ((filledNodes[i] > 3 && filledNodes[i] < boxCount) && valueGridList[filledNodes[i] - 4] === 0) {
+            valueGridList[filledNodes[i] - 4] = valueGridList[filledNodes[i]];
+            valueGridList[filledNodes[i]] = 0;
+    console.log("gridList after: " + valueGridList);
+        }
+    }
+
+};
+
+function getNodes(valueGridList){
+    let emptyNodes = [];
+    let filledNodes = [];
+
+
+    for (let i = 0; i < boxCount; i++) {
+        if (valueGridList[i] === 0) {
+            emptyNodes.push(i);
+        } else {
+            filledNodes.push(i);
+        };
+    };
+
+
+    return {emptyNodes, filledNodes};
+}
 
 
 function handleKeyPress(event, valueGridList) {
     if (event.key === 'ArrowUp' || event.key === 'w') {
         console.log('Up arrow or W key pressed');
-        valueGridList = addValueTwo(valueGridList, 'ArrowUp');
+        // valueGridList = addValueTwo(valueGridList, 'ArrowUp');
+        shiftValuesUp();
        
     } else if (event.key === 'ArrowDown' || event.key === 's') {
         console.log('Down arrow or S key pressed');
