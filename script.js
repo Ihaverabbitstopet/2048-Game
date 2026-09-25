@@ -49,8 +49,6 @@ function createValueGridList(boxList, boxCount) {
 // Looks for empty box and adds a value of 2 to it.
 function addNewNode(valueGridList) {
     const grid = document.querySelector('grid');
-    // valueGridList = valueGridList;
-
     while (loopTrue == true) {
         randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
 
@@ -95,7 +93,7 @@ function checkValuesUp(i, filledNodes) {
     }
 };
 
-function combineValues(filledNodeValue) {
+function combineValuesUp(filledNodeValue) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue - 4]) {
         valueGridList[filledNodeValue - 4] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
@@ -115,7 +113,7 @@ function shiftValuesUp() {
 
         for (let j = 0; j < 4; j++) {
             checkValuesUp(i, filledNodes)
-            combineValues(filledNodes[i]);
+            combineValuesUp(filledNodes[i]);
         }
 
 
@@ -129,7 +127,144 @@ function shiftValuesUp() {
     }
     displayValues(valueGridList);
     
+};
 
+function checkValuesDown(i, filledNodes) {
+    if ((filledNodes[i] < 12 && filledNodes[i] < boxCount) && valueGridList[filledNodes[i] + 4] === 0) {
+        valueGridList[filledNodes[i] + 4] = valueGridList[filledNodes[i]];
+        valueGridList[filledNodes[i]] = 0;
+        // console.log("gridList after: " + valueGridList);
+        // console.log("filledNodes before: " + filledNodes[i])
+        filledNodes[i] = filledNodes[i] + 4;
+        // console.log("filledNodes after: " + filledNodes[i])
+    }
+};
+
+function combineValuesDown(filledNodeValue) {
+    if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue + 4]) {
+        valueGridList[filledNodeValue + 4] = valueGridList[filledNodeValue] * 2;
+        valueGridList[filledNodeValue] = 0;
+    }
+}
+
+function shiftValuesDown() {
+    const currentValueGridList = [...valueGridList];
+    // console.log("currentValueGridList: " + valueGridList);
+    let { emptyNodes, filledNodes } = getNodes(valueGridList);
+    // console.log("emptyNodes: " + emptyNodes);
+    // console.log("filledNodes: " + filledNodes);
+    // console.log("filledNodes Length: " + filledNodes.length);
+    // console.log("gridList before: " + valueGridList);
+
+    for (let i = 0; i < filledNodes.length; i++) {
+
+        for (let j = 0; j < 4; j++) {
+            checkValuesDown(i, filledNodes)
+            combineValuesDown(filledNodes[i]);
+        }
+
+
+    }
+    console.log("currentValueGridList: " + currentValueGridList);
+    console.log("NewValueGridList: " + valueGridList);
+
+    if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
+        console.log("reachme 00")
+        addNewNode(valueGridList);
+    }
+    displayValues(valueGridList);
+};
+
+function checkValuesRight(i, filledNodes) {
+    if ((((filledNodes[i] !== 3 && filledNodes[i] !== 7)  && filledNodes[i] !== 11)  && filledNodes[i] !== 15) && valueGridList[filledNodes[i] + 1] === 0) {
+        valueGridList[filledNodes[i] + 1] = valueGridList[filledNodes[i]];
+        valueGridList[filledNodes[i]] = 0;
+        // console.log("gridList after: " + valueGridList);
+        // console.log("filledNodes before: " + filledNodes[i])
+        filledNodes[i] = filledNodes[i] + 1;
+        // console.log("filledNodes after: " + filledNodes[i])
+    }
+};
+
+function combineValuesRight(filledNodeValue) {
+    if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue + 1]) {
+        valueGridList[filledNodeValue + 1] = valueGridList[filledNodeValue] * 2;
+        valueGridList[filledNodeValue] = 0;
+    }
+}
+
+function shiftValuesRight() {
+    const currentValueGridList = [...valueGridList];
+    // console.log("currentValueGridList: " + valueGridList);
+    let { emptyNodes, filledNodes } = getNodes(valueGridList);
+    // console.log("emptyNodes: " + emptyNodes);
+    // console.log("filledNodes: " + filledNodes);
+    // console.log("filledNodes Length: " + filledNodes.length);
+    // console.log("gridList before: " + valueGridList);
+
+    for (let i = 0; i < filledNodes.length; i++) {
+
+        for (let j = 0; j < 4; j++) {
+            checkValuesRight(i, filledNodes)
+            combineValuesRight(filledNodes[i]);
+        }
+
+
+    }
+    console.log("currentValueGridList: " + currentValueGridList);
+    console.log("NewValueGridList: " + valueGridList);
+
+    if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
+        console.log("reachme 00")
+        addNewNode(valueGridList);
+    }
+    displayValues(valueGridList);
+};
+
+function checkValuesLeft(i, filledNodes) {
+    if ((((filledNodes[i] !== 0 && filledNodes[i] !== 4)  && filledNodes[i] !== 8)  && filledNodes[i] !== 12) && valueGridList[filledNodes[i] - 1] === 0) {
+        valueGridList[filledNodes[i] - 1] = valueGridList[filledNodes[i]];
+        valueGridList[filledNodes[i]] = 0;
+        // console.log("gridList after: " + valueGridList);
+        // console.log("filledNodes before: " + filledNodes[i])
+        filledNodes[i] = filledNodes[i] - 1;
+        // console.log("filledNodes after: " + filledNodes[i])
+    }
+};
+
+function combineValuesLeft(filledNodeValue) {
+    if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue - 1]) {
+        valueGridList[filledNodeValue - 1] = valueGridList[filledNodeValue] * 2;
+        valueGridList[filledNodeValue] = 0;
+    }
+}
+
+function shiftValuesLeft() {
+    const currentValueGridList = [...valueGridList];
+    // console.log("currentValueGridList: " + valueGridList);
+    let { emptyNodes, filledNodes } = getNodes(valueGridList);
+    // console.log("emptyNodes: " + emptyNodes);
+    // console.log("filledNodes: " + filledNodes);
+    // console.log("filledNodes Length: " + filledNodes.length);
+    // console.log("gridList before: " + valueGridList);
+
+    for (let i = 0; i < filledNodes.length; i++) {
+
+        for (let j = 0; j < 4; j++) {
+            checkValuesLeft(i, filledNodes)
+            combineValuesLeft(filledNodes[i]);
+        }
+
+
+    }
+    console.log("currentValueGridList: " + currentValueGridList);
+    console.log("NewValueGridList: " + valueGridList);
+
+    if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
+        console.log("reachme 00")
+        addNewNode(valueGridList);
+    }
+    displayValues(valueGridList);
 };
 
 function getNodes(valueGridList) {
@@ -168,23 +303,24 @@ function handleKeyPress(event, valueGridList) {
         shiftValuesUp();
 
 
-        // } else if (event.key === 'ArrowDown' || event.key === 's') {
-        //     // console.log('Down arrow or S key pressed');
-        //     valueGridList = addNewNode(valueGridList, 'ArrowDown');
-        //     displayValues(valueGridList);
+        } else if (event.key === 'ArrowDown' || event.key === 's') {
+            // console.log('Down arrow or S key pressed');
+            shiftValuesDown();
 
-        // } else if (event.key === 'ArrowLeft' || event.key === 'a') {
-        //     // console.log('Left arrow or A key pressed');
-        //     valueGridList = addNewNode(valueGridList, 'ArrowLeft');
-        //     displayValues(valueGridList);
+        } else if (event.key === 'ArrowLeft' || event.key === 'a') {
+            // console.log('Left arrow or A key pressed');
+            shiftValuesLeft();
 
-        // } else if (event.key === 'ArrowRight' || event.key === 'd') {
-        //     // console.log('Right arrow or D key pressed');
-        //     valueGridList = addNewNode(valueGridList, 'ArrowRight');
-        //     displayValues(valueGridList);
+        } else if (event.key === 'ArrowRight' || event.key === 'd') {
+            // console.log('Right arrow or D key pressed');
+            shiftValuesRight();
+            
+        } else if (event.key === 't') {
+            console.log(valueGridList);
+        
 
-    }
-}
+    };
+};
 
 document.addEventListener('keydown', (event) => {
     handleKeyPress(event, valueGridList);
