@@ -75,23 +75,23 @@ function checkValuesUp(i, filledNodes) {
     }
 };
 
-function combineValuesUp(filledNodeValue) {
+function combineValuesUp(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue - 4]) {
         valueGridList[filledNodeValue - 4] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
+        checkValuesUp(i, filledNodes);
     }
 }
 
 function shiftValuesUp() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-    for (let i = 0; i < filledNodes.length; i++) {
+    for (let i = 0; (i < filledNodes.length + 1); i++) {
 
         for (let j = 0; j < 4; j++) {
             checkValuesUp(i, filledNodes);
         }
-        
-    combineValuesUp(filledNodes[i]);
+        combineValuesUp(filledNodes[i], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -109,10 +109,11 @@ function checkValuesDown(i, filledNodes) {
     }
 };
 
-function combineValuesDown(filledNodeValue) {
+function combineValuesDown(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue + 4]) {
         valueGridList[filledNodeValue + 4] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
+        checkValuesDown(i, filledNodes);
     }
 }
 
@@ -120,12 +121,12 @@ function shiftValuesDown() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
 
-    for (let i = 0; i < filledNodes.length; i++) {
+    for (let i = 0; i < (filledNodes.length + 1); i++) {
 
         for (let j = 0; j < 4; j++) {
             checkValuesDown(i, filledNodes)
         }
-    combineValuesDown(filledNodes[i]);
+    combineValuesDown(filledNodes[i], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -142,23 +143,24 @@ function checkValuesRight(i, filledNodes) {
     }
 };
 
-function combineValuesRight(filledNodeValue) {
+function combineValuesRight(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue + 1]) {
         valueGridList[filledNodeValue + 1] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
+        checkValuesRight(i, filledNodes)
     }
 }
 
 function shiftValuesRight() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-    for (let i = 0; i < filledNodes.length; i++) {
+    for (let i = 0; i < (filledNodes.length + 1); i++) {
 
         for (let j = 0; j < 4; j++) {
             checkValuesRight(i, filledNodes);
         }
         
-    combineValuesRight(filledNodes[i]);
+    combineValuesRight(filledNodes[i], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -175,24 +177,25 @@ function checkValuesLeft(i, filledNodes) {
     }
 };
 
-function combineValuesLeft(filledNodeValue) {
+function combineValuesLeft(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue - 1]) {
         valueGridList[filledNodeValue - 1] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
+        checkValuesLeft(i, filledNodes);
     }
 }
 
 function shiftValuesLeft() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-    for (let i = 0; i < filledNodes.length; i++) {
+    for (let i = 0; i < (filledNodes.length + 1); i++) {
 
         for (let j = 0; j < 4; j++) {
             checkValuesLeft(i, filledNodes);
         }
 
         
-    combineValuesLeft(filledNodes[i]);
+    combineValuesLeft(filledNodes[i], i, filledNodes);
     }
 
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
