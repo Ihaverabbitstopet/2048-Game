@@ -43,23 +43,38 @@ function createValueGridList(boxList, boxCount) {
 // Looks for empty box and adds a value of 2 to it.
 function addNewNode(valueGridList) {
     const grid = document.querySelector('grid');
-    while (loopTrue == true) {
-        randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
+    console.log("Adding New Value called from addNewNode step 1");
+    // while (true) {
+    // console.log("Adding New Value called from addNewNode step 2");
 
+        randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
+        console.log("Adding New Value box: " + (randomValue1));
         while (valueGridList[randomValue1 - 1] !== 0) {
+    // console.log("Adding New Value called from addNewNode step 3");
+
             randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
         };
         valueGridList[randomValue1 - 1] = 2;
         console.log('New Value box: ' + (randomValue1));
         for (let i = 0; i < valueGridList.length; i++) {
-            if (valueGridList[i] === 0) {
-                loopTrue = true;
-                break;
-            } else {
-                loopTrue = false;
-            }
-        }
-        break;
+    // console.log("Adding New Value called from addNewNode step 4");
+
+    //         if (valueGridList[i] === 0) {
+    // console.log("Adding New Value called from addNewNode step 5");
+                
+    //             loopTrue = true;
+    //             break;
+    //         } else {
+    // console.log("Adding New Value called from addNewNode step 6");
+
+    //             loopTrue = false;
+    //         }
+    // console.log("Adding New Value called from addNewNode step 7");
+
+        // }
+        // break;
+    // console.log("Adding New Value called from addNewNode step 8");
+
 
 
     };
@@ -95,10 +110,12 @@ function shiftValuesUp() {
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
+        console.log("Adding New Value called from shiftValuesUp");
+        // console.log("Current Value Grid List: " + currentValueGridList);
         addNewNode(valueGridList);
     }
     displayValues(valueGridList);
-    
+
 };
 
 function checkValuesDown(i, filledNodes) {
@@ -126,7 +143,7 @@ function shiftValuesDown() {
         for (let j = 0; j < 4; j++) {
             checkValuesDown(i, filledNodes)
         }
-    combineValuesDown(filledNodes[i], i, filledNodes);
+        combineValuesDown(filledNodes[i], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -136,10 +153,10 @@ function shiftValuesDown() {
 };
 
 function checkValuesRight(i, filledNodes) {
-    if ((((filledNodes[i] !== 3 && filledNodes[i] !== 7)  && filledNodes[i] !== 11)  && filledNodes[i] !== 15) && valueGridList[filledNodes[i] + 1] === 0) {
+    if ((((filledNodes[i] !== 3 && filledNodes[i] !== 7) && filledNodes[i] !== 11) && filledNodes[i] !== 15) && valueGridList[filledNodes[i] + 1] === 0) {
         valueGridList[filledNodes[i] + 1] = valueGridList[filledNodes[i]];
         valueGridList[filledNodes[i]] = 0;
-        filledNodes[i] = filledNodes[i] + 1; 
+        filledNodes[i] = filledNodes[i] + 1;
     }
 };
 
@@ -159,8 +176,8 @@ function shiftValuesRight() {
         for (let j = 0; j < 4; j++) {
             checkValuesRight(i, filledNodes);
         }
-        
-    combineValuesRight(filledNodes[i], i, filledNodes);
+
+        combineValuesRight(filledNodes[i], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -170,7 +187,7 @@ function shiftValuesRight() {
 };
 
 function checkValuesLeft(i, filledNodes) {
-    if ((((filledNodes[i] !== 0 && filledNodes[i] !== 4)  && filledNodes[i] !== 8)  && filledNodes[i] !== 12) && valueGridList[filledNodes[i] - 1] === 0) {
+    if ((((filledNodes[i] !== 0 && filledNodes[i] !== 4) && filledNodes[i] !== 8) && filledNodes[i] !== 12) && valueGridList[filledNodes[i] - 1] === 0) {
         valueGridList[filledNodes[i] - 1] = valueGridList[filledNodes[i]];
         valueGridList[filledNodes[i]] = 0;
         filledNodes[i] = filledNodes[i] - 1;
@@ -194,8 +211,8 @@ function shiftValuesLeft() {
             checkValuesLeft(i, filledNodes);
         }
 
-        
-    combineValuesLeft(filledNodes[i], i, filledNodes);
+
+        combineValuesLeft(filledNodes[i], i, filledNodes);
     }
 
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -238,18 +255,18 @@ function handleKeyPress(event, valueGridList) {
         shiftValuesUp();
 
 
-        } else if (event.key === 'ArrowDown' || event.key === 's') {
-            shiftValuesDown();
+    } else if (event.key === 'ArrowDown' || event.key === 's') {
+        shiftValuesDown();
 
-        } else if (event.key === 'ArrowLeft' || event.key === 'a') {
-            shiftValuesLeft();
+    } else if (event.key === 'ArrowLeft' || event.key === 'a') {
+        shiftValuesLeft();
 
-        } else if (event.key === 'ArrowRight' || event.key === 'd') {
-            shiftValuesRight();
-            
-        } else if (event.key === 't') {
-            console.log(valueGridList);
-        
+    } else if (event.key === 'ArrowRight' || event.key === 'd') {
+        shiftValuesRight();
+
+    } else if (event.key === 't') {
+        console.log(valueGridList);
+
 
     };
 };
