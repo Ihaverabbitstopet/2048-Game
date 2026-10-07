@@ -86,7 +86,6 @@ function checkValuesUp(i, filledNodes) {
         valueGridList[filledNodes[i] - 4] = valueGridList[filledNodes[i]];
         valueGridList[filledNodes[i]] = 0;
         filledNodes[i] = filledNodes[i] - 4;
-
     }
 };
 
@@ -94,7 +93,9 @@ function combineValuesUp(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue - 4]) {
         valueGridList[filledNodeValue - 4] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
-        checkValuesUp(i, filledNodes);
+        for (let j = 0; j < 4; j++) {
+            checkValuesUp(i, filledNodes);
+        }
     }
 }
 
@@ -130,7 +131,9 @@ function combineValuesDown(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue + 4]) {
         valueGridList[filledNodeValue + 4] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
-        checkValuesDown(i, filledNodes);
+        for (let j = 0; j < 4; j++) {
+            checkValuesDown(i, filledNodes);
+        }
     }
 }
 
@@ -164,7 +167,9 @@ function combineValuesRight(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue + 1]) {
         valueGridList[filledNodeValue + 1] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
-        checkValuesRight(i, filledNodes)
+        for (let j = 0; j < 4; j++) {
+            checkValuesRight(i, filledNodes)
+        }
     }
 }
 
@@ -198,7 +203,9 @@ function combineValuesLeft(filledNodeValue, i, filledNodes) {
     if (valueGridList[filledNodeValue] === valueGridList[filledNodeValue - 1]) {
         valueGridList[filledNodeValue - 1] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
-        checkValuesLeft(i, filledNodes);
+        for (let j = 0; j < 4; j++) {
+            checkValuesLeft(i, filledNodes);
+        }
     }
 }
 
