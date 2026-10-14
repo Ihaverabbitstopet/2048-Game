@@ -43,40 +43,15 @@ function createValueGridList(boxList, boxCount) {
 // Looks for empty box and adds a value of 2 to it.
 function addNewNode(valueGridList) {
     const grid = document.querySelector('grid');
-    console.log("Adding New Value called from addNewNode step 1");
-    // while (true) {
-    // console.log("Adding New Value called from addNewNode step 2");
-
         randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
         console.log("Adding New Value box: " + (randomValue1));
         while (valueGridList[randomValue1 - 1] !== 0) {
-    // console.log("Adding New Value called from addNewNode step 3");
-
             randomValue1 = Math.floor(Math.random() * (boxCount)) + 1;
         };
         valueGridList[randomValue1 - 1] = 2;
         console.log('New Value box: ' + (randomValue1));
         for (let i = 0; i < valueGridList.length; i++) {
-    // console.log("Adding New Value called from addNewNode step 4");
-
-    //         if (valueGridList[i] === 0) {
-    // console.log("Adding New Value called from addNewNode step 5");
-                
-    //             loopTrue = true;
-    //             break;
-    //         } else {
-    // console.log("Adding New Value called from addNewNode step 6");
-
-    //             loopTrue = false;
-    //         }
-    // console.log("Adding New Value called from addNewNode step 7");
-
-        // }
-        // break;
-    // console.log("Adding New Value called from addNewNode step 8");
-
-
-
+        
     };
     return valueGridList;
 };
@@ -102,8 +77,7 @@ function combineValuesUp(filledNodeValue, i, filledNodes) {
 function shiftValuesUp() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-    for (let i = 0; (i < filledNodes.length + 1); i++) {
-
+    for (let i = 0; (i < filledNodes.length); i++) {
         for (let j = 0; j < 4; j++) {
             checkValuesUp(i, filledNodes);
         }
@@ -120,7 +94,7 @@ function shiftValuesUp() {
 };
 
 function checkValuesDown(i, filledNodes) {
-    if ((filledNodes[i] < 12 && filledNodes[i] > 0) && valueGridList[filledNodes[i] + 4] === 0) {
+    if ((filledNodes[i] < 12) && valueGridList[filledNodes[i] + 4] === 0) {
         valueGridList[filledNodes[i] + 4] = valueGridList[filledNodes[i]];
         valueGridList[filledNodes[i]] = 0;
         filledNodes[i] = filledNodes[i] + 4;
@@ -132,6 +106,7 @@ function combineValuesDown(filledNodeValue, i, filledNodes) {
         valueGridList[filledNodeValue + 4] = valueGridList[filledNodeValue] * 2;
         valueGridList[filledNodeValue] = 0;
         for (let j = 0; j < 4; j++) {
+            console.log("Combining Values Down");
             checkValuesDown(i, filledNodes);
         }
     }
@@ -140,13 +115,12 @@ function combineValuesDown(filledNodeValue, i, filledNodes) {
 function shiftValuesDown() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-
-    for (let i = 0; i < (filledNodes.length + 1); i++) {
-
+    for (let i = boxCount - 1; (15 - i < filledNodes.length); i--) {
         for (let j = 0; j < 4; j++) {
+            console.log(filledNodes[i]);
             checkValuesDown(i, filledNodes)
         }
-        combineValuesDown(filledNodes[i], i, filledNodes);
+        combineValuesDown(filledNodes[15 - i], 15 - i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
