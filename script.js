@@ -93,10 +93,10 @@ function shiftValuesUp() {
 };
 
 function checkValuesDown(i, filledNodes) {
-    if ((filledNodes[i] < 12) && valueGridList[filledNodes[i] + 4] === 0) {
-        valueGridList[filledNodes[i] + 4] = valueGridList[filledNodes[i]];
-        valueGridList[filledNodes[i]] = 0;
-        filledNodes[i] = filledNodes[i] + 4;
+    if ((filledNodes[filledNodes.length - (15-i+1)] < 12 && valueGridList[filledNodes[filledNodes.length - (15-i+1)] + 4] === 0)) {
+        valueGridList[filledNodes[filledNodes.length - (15-i+1)] + 4] = valueGridList[filledNodes[filledNodes.length - (15-i+1)]];
+        valueGridList[filledNodes[filledNodes.length - (15-i+1)]] = 0;
+        filledNodes[filledNodes.length - (15-i+1)] = filledNodes[filledNodes.length - (15-i+1)] + 4;
     }
 };
 
@@ -108,17 +108,16 @@ function combineValuesDown(filledNodeValue, i, filledNodes) {
             checkValuesDown(i, filledNodes);
         }
     }
-}
+};
 
 function shiftValuesDown() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-    console.log("Filled Nodes: " + filledNodes);
-    for (let i = 0; (i < filledNodes.length); i++) {
+    for (let i = boxCount - 1; (15 - i < filledNodes.length); i--) {
         for (let j = 0; j < 4; j++) {
             checkValuesDown(i, filledNodes);
         }
-        combineValuesDown(filledNodes[i], i, filledNodes);
+        combineValuesDown(filledNodes[filledNodes.length - (15 - i + 1)], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
@@ -128,10 +127,10 @@ function shiftValuesDown() {
 };
 
 function checkValuesRight(i, filledNodes) {
-    if ((((filledNodes[i] !== 3 && filledNodes[i] !== 7) && filledNodes[i] !== 11) && filledNodes[i] !== 15) && valueGridList[filledNodes[i] + 1] === 0) {
-        valueGridList[filledNodes[i] + 1] = valueGridList[filledNodes[i]];
-        valueGridList[filledNodes[i]] = 0;
-        filledNodes[i] = filledNodes[i] + 1;
+    if ((((filledNodes[filledNodes.length - (15 - i + 1)] !== 3 && filledNodes[filledNodes.length - (15 - i + 1)] !== 7) && filledNodes[filledNodes.length - (15 - i + 1)] !== 11) && filledNodes[filledNodes.length - (15 - i + 1)] !== 15) && valueGridList[filledNodes[filledNodes.length - (15 - i + 1)] + 1] === 0) {
+        valueGridList[filledNodes[filledNodes.length - (15 - i + 1)] + 1] = valueGridList[filledNodes[filledNodes.length - (15 - i + 1)]];
+        valueGridList[filledNodes[filledNodes.length - (15 - i + 1)]] = 0;
+        filledNodes[filledNodes.length - (15 - i + 1)] = filledNodes[filledNodes.length - (15 - i + 1)] + 1;
     }
 };
 
@@ -148,13 +147,13 @@ function combineValuesRight(filledNodeValue, i, filledNodes) {
 function shiftValuesRight() {
     const currentValueGridList = [...valueGridList];
     let { emptyNodes, filledNodes } = getNodes(valueGridList);
-    for (let i = 0; i < (filledNodes.length + 1); i++) {
+    for (let i = boxCount - 1; (15 - i < filledNodes.length); i--) {
 
         for (let j = 0; j < 4; j++) {
             checkValuesRight(i, filledNodes);
         }
 
-        combineValuesRight(filledNodes[i], i, filledNodes);
+        combineValuesRight(filledNodes[filledNodes.length - (15 - i + 1)], i, filledNodes);
 
     }
     if (JSON.stringify(currentValueGridList) !== JSON.stringify(valueGridList)) {
