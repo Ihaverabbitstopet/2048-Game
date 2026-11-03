@@ -254,9 +254,5 @@ document.addEventListener('keydown', (event) => {
 });
 
 // the STYLing stuff to make it look good
-
-
-for (let i =0; i <boxCount; i++) {
-    const newBlock = document.createElement('block');
-
-}
+const widget = document.querySelector('widget');
+widget.style.left = '20px';

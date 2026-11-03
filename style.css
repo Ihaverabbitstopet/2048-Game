@@ -28,8 +28,15 @@ box {
     background-color: white;
 }
 
-block {
-    box-sizing: border-box;
-    border: 1px solid red;
-    background-color: red;
+widget {
+    position: fixed;
 }
+
+.widget-style {
+    height: 72px;
+    width: 72px;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: lightblue;
+}
+
