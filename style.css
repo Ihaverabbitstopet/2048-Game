@@ -14,13 +14,22 @@ box {
 
 .grid-style{
     display: grid;
-    grid-template-columns:40px 40px 40px 40px;
-    grid-template-rows: 40px 40px 40px 40px;
+    background-color: orange;
+    grid-template-columns:80px 80px 80px 80px;
+    grid-template-rows: 80px 80px 80px 80px;
+    border-radius: 10px;
 }
 
 .box-item{
-    box-sizing: border-box;
-    border: 1px solid black;
-    transform: translateX(0px);
+   box-sizing: border-box;
+   border-radius: 10px;
+   margin: 4px;
+    border: 1px solid blue;
+    background-color: white;
 }
 
+block {
+    box-sizing: border-box;
+    border: 1px solid red;
+    background-color: red;
+}

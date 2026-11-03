@@ -252,3 +252,11 @@ function handleKeyPress(event, valueGridList) {
 document.addEventListener('keydown', (event) => {
     handleKeyPress(event, valueGridList);
 });
+
+// the STYLing stuff to make it look good
+
+
+for (let i =0; i <boxCount; i++) {
+    const newBlock = document.createElement('block');
+
+}
