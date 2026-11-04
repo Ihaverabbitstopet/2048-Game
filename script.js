@@ -231,17 +231,20 @@ function displayValues(valueGridList) {
 function handleKeyPress(event, valueGridList) {
     if (event.key === 'ArrowUp' || event.key === 'w') {
         shiftValuesUp();
+        addWidget(valueGridList);   
 
 
     } else if (event.key === 'ArrowDown' || event.key === 's') {
         shiftValuesDown();
+        addWidget(valueGridList);
 
     } else if (event.key === 'ArrowLeft' || event.key === 'a') {
-        shiftValuesLeft();
+        shiftValuesLeft(); 
+        addWidget(valueGridList);
 
     } else if (event.key === 'ArrowRight' || event.key === 'd') {
         shiftValuesRight();
-
+        addWidget(valueGridList);
     } else if (event.key === 't') {
         console.log(valueGridList);
 
@@ -254,5 +257,36 @@ document.addEventListener('keydown', (event) => {
 });
 
 // the STYLing stuff to make it look good
-const widget = document.querySelector('widget');
-widget.style.left = '20px';
+
+function addWidget(valueGridList) {
+    const body = document.querySelector('body');
+    const grid = document.querySelector('grid');
+    
+    let {emptyNodes, filledNodes} = getNodes(valueGridList);
+    console.log(filledNodes);
+    for (let i = 0; i < filledNodes.length; i++) {
+        const widget = document.createElement('widget');
+        newWidgetLocation = filledNodes[i];
+        console.log("New Widget Location: " + newWidgetLocation);
+        const rect = grid.children[newWidgetLocation].getBoundingClientRect();
+        widget.style.left = `${rect.left}px`;
+        widget.style.top = `${rect.top}px`;
+        widget.textContent = valueGridList[newWidgetLocation];
+        widget.style.display = 'grid';
+        widget.style.placeItems = 'center';
+        widget.className = 'widget-style';
+        body.appendChild(widget);
+        for (let j = 1; j <= (body.children.length); j++){
+            if (body.children[j].className === 'widget-style'){
+                body.children[j].textContent = valueGridList[newWidgetLocation];
+                console.log("Widget Text Content: " + body.children[j].textContent);
+            }
+        }
+    }
+    previousWidgetLocation = newWidgetLocation;
+    console.log("Previous Widget Location: " + previousWidgetLocation);
+
+}
+
+
+addWidget(valueGridList);
