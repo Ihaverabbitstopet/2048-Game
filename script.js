@@ -280,4 +280,11 @@ function updateWidget(valueGridList) {
     const grid = document.querySelector('grid');
     let {emptyNodes, filledNodes} = getNodes(valueGridList);
     console.log(filledNodes);
+    for (let i = 0; i < boxCount; i++) {
+        if (boundary.children[i]) {
+        
+        } else {
+            
+        }
+    }
 };
