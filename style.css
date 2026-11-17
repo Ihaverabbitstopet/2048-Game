@@ -28,6 +28,16 @@ box {
     background-color: white;
 }
 
+.invisible-grid{
+    background-color: transparent;
+    display: grid;
+    grid-template-columns: 80px 80px 80px 80px;
+    grid-template-rows: 80px 80px 80px 80px;
+    align-items: center;
+    justify-items: center;
+    position: fixed;
+}
+
 widget {
     position: fixed;
 }
