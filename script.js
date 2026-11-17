@@ -272,6 +272,8 @@ function addWidget(valueGridList) {
     boundary.children[boundary.childElementCount - 1].style.display = 'grid';
     boundary.children[boundary.childElementCount - 1].style.placeItems = 'center';
     boundary.children[boundary.childElementCount - 1].className = 'widget-style';
+    boundary.children[boundary.childElementCount - 1].style.color = 'white';
+
 
 };
 
