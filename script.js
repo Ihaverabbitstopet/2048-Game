@@ -237,10 +237,10 @@ function displayValues(valueGridList) {
 function handleKeyPress(event, valueGridList) {
     if (event.key === 'ArrowUp' || event.key === 'w') {
         shiftValuesUp();
-        shiftWidgetUp();
+        shiftWidgetUp(valueGridList);
     } else if (event.key === 'ArrowDown' || event.key === 's') {
         shiftValuesDown();
-    
+        shiftWidgetDown(valueGridList);
 
     } else if (event.key === 'ArrowLeft' || event.key === 'a') {
         shiftValuesLeft(); 
@@ -272,8 +272,8 @@ function addWidget(valueGridList) {
     boundary.appendChild(widget);
     console.log("Widget Created" + boundary.childElementCount);
     boundary.children[boundary.childElementCount - 1].textContent = valueGridList[filledNodes[0]];
-    boundary.children[boundary.childElementCount - 1].style.left = `${grid.children[filledNodes[0]].getBoundingClientRect().left}px`;
-    boundary.children[boundary.childElementCount - 1].style.top = `${grid.children[filledNodes[0]].getBoundingClientRect().top}px`;
+    boundary.children[boundary.childElementCount - 1].style.left = `${grid.children[filledNodes[0]].getBoundingClientRect().left}px-50px`;
+    boundary.children[boundary.childElementCount - 1].style.top = `${grid.children[filledNodes[0]].getBoundingClientRect().top}px-50px`;
     boundary.children[boundary.childElementCount - 1].style.display = 'grid';
     boundary.children[boundary.childElementCount - 1].style.placeItems = 'center';
     boundary.children[boundary.childElementCount - 1].className = 'widget-style';
@@ -281,9 +281,26 @@ function addWidget(valueGridList) {
     
 };
 
-function shiftWidgetUp() {
-    for (let i = 0; i < boundary.childElementCount -1; i++) {
-        boundary.children[i].style.top = `${grid.children[filledNodes[i] - 4].getBoundingClientRect().top}px`;
-    }
-};
+// function shiftWidgetUp(valueGridList) {
+//     const boundary = document.querySelector('boundary');
+//     const grid = document.querySelector('grid');
+//     let {emptyNodes, filledNodes} = getNodes(valueGridList);
+//     // console.log("F " + `${grid.children[filledNodes[1] - 4].getBoundingClientRect().top}px`);
+//     for (let i = 0; i < boundary.childElementCount; i++) {
+//         console.log("boundary.children[i].style.top: " + boundary.children[i].style.top);
+//         boundary.children[i].style.top = `${grid.children[filledNodes[i] - 4].getBoundingClientRect().top}px`;
+//     }
+// };
+
+// function shiftWidgetDown(valueGridList) {
+//     const boundary = document.querySelector('boundary');
+//     const grid = document.querySelector('grid');    
+//     let {emptyNodes, filledNodes} = getNodes(valueGridList);
+
+//     for (let i = 0; i < boundary.childElementCount; i++) {
+//         boundary.children[i].style.top = `${grid.children[filledNodes[i] + 4].getBoundingClientRect().top}px`;
+//     }
+// };
+
+
 

@@ -39,7 +39,7 @@ box {
 }
 
 widget {
-    position: fixed;
+    position: relative;
 }
 
 .widget-style {
