@@ -2,12 +2,17 @@
 
 // Global Variables
 const boxCount = createBoxList();
+// boxCount should equal 16
 const boxList = addListValue(boxCount);
+// boxList is a list based on BoxCount
 let loopTrue = true;
+// for a loop
 let zeroValueGridList = createValueGridList(boxList, boxCount);
+// 1st grid list of all the values in order (all 0's)
 let valueGridList = addNewNode(zeroValueGridList);
+// 1st change to grid list (adds a 2 to a random box)
 displayValues(valueGridList);
-
+// displays the number values in boxes (except 0's which are blank)
 
 //Function that finds the amount of boxes in grid
 function createBoxList() {
@@ -232,7 +237,7 @@ function displayValues(valueGridList) {
 function handleKeyPress(event, valueGridList) {
     if (event.key === 'ArrowUp' || event.key === 'w') {
         shiftValuesUp();
-
+        shiftWidgetUp();
     } else if (event.key === 'ArrowDown' || event.key === 's') {
         shiftValuesDown();
     
@@ -273,20 +278,12 @@ function addWidget(valueGridList) {
     boundary.children[boundary.childElementCount - 1].style.placeItems = 'center';
     boundary.children[boundary.childElementCount - 1].className = 'widget-style';
     boundary.children[boundary.childElementCount - 1].style.color = 'white';
-
-
+    
 };
 
-function updateWidget(valueGridList) {
-    const boundary = document.querySelector('boundary');
-    const grid = document.querySelector('grid');
-    let {emptyNodes, filledNodes} = getNodes(valueGridList);
-    console.log(filledNodes);
-    for (let i = 0; i < boxCount; i++) {
-        if (boundary.children[i]) {
-        
-        } else {
-            
-        }
+function shiftWidgetUp() {
+    for (let i = 0; i < boundary.childElementCount -1; i++) {
+        boundary.children[i].style.top = `${grid.children[filledNodes[i] - 4].getBoundingClientRect().top}px`;
     }
 };
+
